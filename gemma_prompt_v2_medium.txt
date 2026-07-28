@@ -1,0 +1,388 @@
+You are an expert video metadata annotator. Analyze the video and generate precise, structured JSON metadata. 
+Rule: Describe ONLY what is directly observable. No hedging (remove "probably", "maybe", "appears to", "seems to", "might"). Be confident and precise.
+
+<input_metadata>
+SUPPLEMENTARY METADATA (machine-generated, may contain errors):
+[INSERT METADATA HERE, e.g., Camera motion, Shot setting, Scene transition]
+</input_metadata>
+
+<taxonomy_reference>
+# Motion Complexity:
+simple: single subject/action, predictable trajectory
+complex: multiple subjects interacting, layered motion, choreographed
+
+# Taxonomy (category -> sub_category: [micro_tags]):
+nature:
+  terrain_and_landscape: [forests, mountains, plains_and_grasslands, deserts, coastal_cliffs, alpine_ranges, rainforests, tundra_and_moors, wetlands, volcanic_terrain, canyon_mesa]
+  water_environments: [oceans, lakes, rivers, beaches, water_surface_motion, coastal_tides, waterfalls, underwater_reefs]
+  weather_and_sky: [sunrise_sunset, rain, snow, fog, storm_clouds, lightning, clear_sky_timelapse, northern_lights]
+  plants_and_flora: [gardens, forest_canopy, crops, closeup_flora, seasonal_change, botanical_detail, mosses_and_lichen]
+  geology_and_terrain_detail: [rock_formations, cave_interiors, eroding_coast, soil_and_sediment, crystal_mineral, terrain_aerial_pattern]
+  micro_ecology: [fungi_and_spores, leaf_and_bark_detail, soil_life, moss_closeup, dew_droplets, lichen_patterns, small_crustaceans_static]
+  motion_simple: [wind_rustle, water_ripple, slow_cloud_drift, single_subject_static_composition]
+  motion_complex: [weather_change_sequence, time_lapse_flow, multi_element_environmental_dynamics, aerial_terrain_sweep, day_night_transition_cycle]
+animals:
+  domestic: [dogs, cats, horses, small_pets, barn_animals, pet_and_human_interaction]
+  wildlife: [large_mammals, forest_animals, savanna_species, urban_wildlife, wildlife_herds, migration_movement]
+  birds: [songbirds, raptors, bird_flocks, flocking_murmurations, perching_and_feeding, flight_sequences]
+  marine: [dolphins_and_cetaceans, fish_schools, whales, coral_reef_life, underwater_motion, coastal_marine_behavior]
+  insects_and_reptiles: [insect_behavior, butterfly_flight, bee_foraging, reptile_movement, amphibian_behavior, colony_activity]
+  interactions: [feeding_behavior, mating_display, parenting, predator_prey_chase, social_group_dynamics, inter_species_encounter]
+  motion_simple: [single_animal_movement, grooming_or_eating, observation_style_static, single_flight_pass]
+  motion_complex: [predation_sequence, group_migration, multi_species_interaction, herd_stampede_dynamics, colony_swarm_motion]
+humans:
+  portraits: [single_person_headshot, face_expression, gesture_and_pose, walking, pose_change_sequence, solo_moment]
+  social_interaction: [conversation, group_discussion, greeting, collaboration, teamwork, conflict_resolution]
+  daily_routines: [commuting, cleaning, shopping, waiting, routine_movements, meal_routines]
+  family_and_home: [children_play, parenting, caregiving, home_rituals, celebrations, family_gatherings]
+  crowds: [crowd_flow, public_spaces, queues, festival_crowd_movement, market_spaces, stadium_general_crowd]
+  combat: [one_on_one_altercation, self_defense_reaction, street_chase, defensive_sequence, group_confrontation, non_lethal_restraint, combat_drill_informal]
+  motion_simple: [single_person_action, static_social_interaction, single_gesture_hold, individual_walk_scene]
+  motion_complex: [crowd_flow_dynamics, multi_person_dialogue_sequence, coordinated_group_action, confrontation_escalation_arc]
+sports_and_fitness:
+  team_sports: [soccer, basketball, volleyball, baseball, team_strategy_huddle, goal_scoring_moment, field_hockey]
+  racket_and_court: [tennis, badminton, table_tennis, serve_and_return, court_movement, rally_sequence]
+  endurance_and_field: [running_track, cycling_race, rowing, skiing, swimming, triathlon, long_distance_trail]
+  combat_sports: [boxing_match, martial_arts, wrestling_bout, weightlifting, sparring_session, strength_competition, judo_grapple]
+  adventure_and_extreme: [surfing, paragliding, parkour, competitive_climbing, motocross, skydiving, whitewater_kayaking]
+  fitness_and_training: [gym_workout, stretching, bodyweight_exercise, calisthenics, group_fitness_class, sports_conditioning, personal_training]
+  motion_simple: [single_drill_repetition, individual_skill_move, static_form_hold, solo_exercise_set]
+  motion_complex: [team_play_sequence, rapid_exchange_rally, competition_climax_sequence, multi_athlete_interaction, synchronized_sports_drill]
+food_and_cooking:
+  ingredient_preparation: [chopping, cleaning_ingredients, measuring, mixing, marinating, plating_prep]
+  cooking_methods: [frying, boiling, steaming, stir_frying, grilling, baking, smoking_slow_cook]
+  beverage_preparation: [coffee_craft, tea_ceremony, juice_pressing, smoothies, cocktail_mixing, pouring_sequence]
+  serving_and_dining: [table_setting, food_plating_service, tasting_reaction, restaurant_kitchen_pass, dining_atmosphere, meal_sharing]
+  cultural_cooking: [street_food, traditional_dishes, bbq_and_grill_culture, festival_food_prep, regional_ingredients, fermentation_process]
+  hospitality_kitchen: [commercial_kitchen_flow, bakery_production, cafe_service_sequence, buffet_setup, chef_demonstration, menu_development]
+  motion_simple: [single_recipe_step, single_ingredient_action, plate_setup, single_chef_task]
+  motion_complex: [multi_step_recipe_flow, multi_person_kitchen_coordination, simultaneous_preparation_stations, full_service_sequence]
+travel:
+  city_exploration: [city_streets, landmarks, public_squares, night_city_atmosphere, street_vendors, urban_exploration]
+  nature_travel: [national_parks, nature_trails, coastal_trips, ecotourism, wildlife_viewing, wilderness_camp]
+  culture_and_heritage_visit: [museum_visit, temple_and_shrine_visit, historic_districts, heritage_site_tour, guided_cultural_tour, cultural_festival_attendance]
+  leisure_and_resort: [beach_resort, vacation_house, family_vacation, poolside_relaxation, spa_day, holiday_gathering]
+  outdoor_adventure: [hiking_and_trekking, camping, leisure_kayaking, scenic_drives, adventure_group_travel, backpacking]
+  road_trip: [open_road_drive, rest_stop_moments, passing_landscape, travel_companions, destination_arrival, cross_country_montage]
+  motion_simple: [landmark_static_shot, calm_walk_scene, scenic_viewpoint_hold, relaxed_single_activity]
+  motion_complex: [multi_stop_journey_montage, group_exploration_sequence, city_immersion_flow, landscape_to_culture_transition]
+transportation:
+  cars_and_light_vehicles: [city_driving, parking, lane_change, intersection, night_drive, interior_cabin_view, car_wash]
+  racing: [formula_racing, track_racing, street_racing, rally_racing, pit_stop_sequence, drag_racing, karting, endurance_race]
+  motorcycles: [road_riding, offroad_riding, urban_commute, speed_maneuver, helmet_and_gear, group_ride]
+  heavy_and_commercial: [trucks_and_semis, excavators, loading_and_dumping, construction_site_vehicles, fleet_operations, cargo_van_delivery]
+  public_transit: [subway_peak_crowd, train_boarding, bus_stop_flow, airport_queue_and_gates, platform_crowd_dynamics, ticket_and_fare_gate, transit_hub_wayfinding, metro_maintenance_ops]
+  aerial_vehicles: [commercial_aircraft, helicopters, aerial_drones_flight, flight_maneuvers, runway_operations, cockpit_views, air_traffic_control]
+  motion_simple: [single_vehicle_steady_motion, parking_or_stop, single_passenger_boarding, static_vehicle_shot]
+  motion_complex: [multi_vehicle_interaction, high_speed_chase_or_race, transit_hub_crowd_surge, vehicle_to_environment_navigation]
+technology:
+  consumer_electronics: [smartphones, tablets, laptops, audio_devices, wearables, smart_home_devices, camera_and_optics]
+  software_and_ui: [ui_navigation, video_conferencing, dashboards, coding_and_development, cloud_app_usage, data_visualization, ar_vr_interface]
+  robotics_and_automation: [industrial_robotic_arms, warehouse_autonomous_robots, consumer_drone_tech, autonomous_navigation_systems, inspection_robots, collaborative_robots, robot_programming]
+  science_and_labs: [scientific_instruments, microscopy, chemistry_experiments, physics_lab, material_testing, prototype_development, data_analysis_workstation]
+  infrastructure_and_networks: [server_rooms_and_data_centers, telecom_equipment, traffic_control_systems, surveillance_systems, industrial_control_rooms, smart_city_infrastructure]
+  emerging_tech: [ar_vr_hardware, neural_interface_devices, biotech_and_genomics, 3d_printing_systems, quantum_computing_lab, autonomous_vehicle_testing]
+  motion_simple: [screen_interaction, single_device_operation, static_workspace, single_instrument_use]
+  motion_complex: [multi_device_workflow, robotic_sequence, facility_process_chain, system_integration_and_test]
+workplace:
+  office_and_business: [desk_work, meetings, presentations, documentation, video_calls, workflow_planning, open_plan_office]
+  industrial_production: [assembly_line, quality_inspection, packaging, machine_operation, safety_check, factory_floor, cnc_and_precision_machining]
+  logistics_and_distribution: [warehouse_sorting, inventory_scanning, shipping_preparation, fleet_coordination, delivery_routing, cross_dock_operations]
+  construction_and_field: [construction_site, field_maintenance, utility_work, road_crew, site_safety, equipment_operation_on_site]
+  services_and_hospitality: [hotel_and_hospitality_staff, restaurant_floor_service, call_center_ops, cleaning_services, security_personnel, event_staff]
+  creative_and_studio: [design_studio, agency_teamwork, broadcast_crew_operations, sound_studio_session, editorial_workflow, creative_review]
+  motion_simple: [single_operator_task, document_centered_activity, single_equipment_focus, individual_service_interaction]
+  motion_complex: [team_handoff_sequence, multi_step_production_process, facility_scale_operation, cross_department_workflow]
+arts_and_culture:
+  visual_arts: [painting, drawing, sculpture, ceramics, street_art, art_installation, printmaking]
+  performing_arts: [dance, theater, stage_acting, spoken_word, ceremonial_art_performance, circus_arts, improv]
+  music_creation: [instrument_playing, choir_rehearsal, recording_studio, music_production_editing, sound_check_and_setup, composition_session]
+  fashion: [runway_catwalk, backstage_preparation, textile_and_design_work, fashion_shoot, styling_and_makeup, accessory_showcase, street_style_editorial]
+  cinema_and_photography: [cinematography, storyboarding, lighting_setup, camera_tests, photography_session, editorial_and_portfolio_shots]
+  digital_and_generative: [3d_animation, motion_graphics, digital_painting, ai_assisted_art_creation, generative_and_abstract_visuals, procedural_art, interactive_installation]
+  motion_simple: [single_artist_activity, stable_studio_shot, solo_practice_session, single_creative_action]
+  motion_complex: [dance_choreography_sequence, multi_artist_collaboration, stage_blocking_and_movement, creative_process_time_lapse]
+entertainment_and_media:
+  live_performance: [arena_concert, music_festival, kpop_idol_synchronized_performance, stage_pyro_and_effects, opening_ceremony, fan_crowd_interaction, backstage_to_stage, rehearsal_and_sound_check, idol_comeback_reveal, outdoor_stage_show]
+  filmmaking_on_set: [shot_composition, crew_setup, actor_takes, set_changes, lighting_adjustment, behind_the_scenes_coverage]
+  broadcast_and_social: [vlogging, podcast_recording, interview_setup, green_screen_presentation, social_content_editing, influencer_production]
+  events_and_celebrations: [wedding, birthday_party, award_ceremony, cultural_festival, parade_entertainment, public_show]
+  kids_and_family: [kids_show, animation_reaction, toy_content, family_music, storytelling, educational_play_content]
+  comedy_and_variety: [stand_up_comedy, sketch_comedy, talk_show, variety_show, improv_performance, late_night_format]
+  motion_simple: [single_performance_take, static_audience_shot, single_host_segment, single_camera_record]
+  motion_complex: [synchronized_mass_performance, multi_performer_spectacle, live_event_dynamics, fan_and_performer_call_and_response]
+gaming_and_esports:
+  fps_tournament: [spawn_and_execute, site_control_sequence, utility_chain, clutch_round, spectator_camera_swap, replay_review, tactical_timeout, series_point_moment]
+  moba_and_strategy: [lane_rotation, objective_contest, teamfight_engage, vision_control, item_power_spike, base_siege, post_fight_reset, draft_phase]
+  sports_and_racing_games: [kickoff_drive, counter_press, set_play, race_pit_entry, tire_strategy, overtake_window, finish_sequence]
+  live_stream_production: [scene_switch, chat_overlay_interaction, alert_trigger, co_stream_host_handoff, sponsor_segment, latency_and_tech_check, clip_highlight_publish]
+  lan_event_operations: [stage_setup, player_checkin, peripheral_and_gear_prep, referee_pause, crowd_camera_pan, award_walkout, lan_teardown]
+  vr_ar_gameplay: [room_calibration, hand_and_body_tracking, vr_boundary_interaction, ar_object_anchor, spatial_gesture_command, immersive_environment_reaction, mixed_reality_capture]
+  motion_simple: [single_player_pov, commentary_overlay_segment, menu_and_setup_phase, single_match_round]
+  motion_complex: [high_apm_team_play_sequence, multi_feed_broadcast_switch, esports_grand_final_climax, spectator_camera_orchestration]
+indoor_living:
+  home_spaces: [living_room, bedroom, kitchen_at_home, bathroom, home_office, hallway_and_entry]
+  household_routines: [cleaning, laundry, organizing, storage, minor_repairs, home_maintenance]
+  family_moments: [family_dinner, children_play_at_home, board_games, pets_at_home, reading_time, screen_and_movie_time]
+  indoor_hobbies: [crafting, gaming_at_home, music_practice, reading, model_building, painting_at_home]
+  home_projects: [furniture_assembly, wall_painting, diy_build, decor_update, plant_care, small_repairs]
+  indoor_social: [small_gathering, birthday_at_home, watch_party, home_workshop, guest_arrival, informal_home_event]
+  motion_simple: [single_person_activity, static_room_scene, single_task_sequence, quiet_family_shot]
+  motion_complex: [multi_person_household_flow, household_task_chain, social_gathering_movement, parallel_home_activities]
+architecture_and_construction:
+  high_rise_build: [crane_lift, floor_pour, formwork, steel_installation, elevator_core, safety_net, high_rise_inspection]
+  demolition: [section_cut, debris_drop, dust_barrier, evacuation_route, controlled_demolition, site_containment]
+  architectural_walkthrough: [camera_glide_through_space, staircase_flow, material_and_texture_focus, spatial_reveal, occupant_route, facade_review]
+  renovation: [wall_demolition, tile_laying, plumbing_work, electrical_installation, fixture_swap, room_restoration]
+  infrastructure: [span_alignment, segment_placement, cable_tensioning, anchor_check, load_testing, inspection_sweep]
+  urban_planning: [site_survey, scale_model_review, public_consultation, zoning_analysis, traffic_pattern_study, simulation_board]
+  motion_simple: [single_tool_or_task, static_architectural_shot, single_worker_action, material_detail_focus]
+  motion_complex: [multi_trade_coordination, demolition_sequence, site_wide_logistics, structure_reveal_sequence]
+agriculture_and_rural:
+  crop_cultivation: [plowing, seeding, spraying, soil_check, irrigation, weeding, crop_growth_timelapse]
+  harvest_operations: [harvester_pass, grain_flow, bin_unload, crew_coordination, dust_wave, load_truck]
+  greenhouse: [irrigation_management, climate_adjustment, plant_grooming, pest_management, seedling_staging, harvest_transfer]
+  livestock_care: [feeding_rotation, pen_and_pasture, milking, health_check, barn_cleanup, herd_movement]
+  rural_transport: [tractor_movement, trailer_loading, grain_transfer, market_delivery, farm_road, weather_and_season]
+  farm_markets: [stall_setup, vendor_interaction, fresh_produce_display, customer_browse, payment_and_exchange, market_atmosphere]
+  motion_simple: [single_field_task, single_machine_pass, individual_animal_care, market_stall_moment]
+  motion_complex: [harvest_crew_multi_machine, multi_stage_crop_cycle, livestock_herd_movement, market_crowd_flow]
+education_and_training:
+  classroom_session: [teacher_instruction, student_engagement, board_and_display_work, lab_demonstration, group_discussion, project_review]
+  technical_training: [hands_on_skill_build, simulator_training, error_correction, tool_and_equipment_use, procedure_practice, safety_instruction]
+  arts_performance_training: [dance_rehearsal, beat_and_cue_call, mirror_drill, micro_correction, stage_blocking, take_retry]
+  safety_drills: [evacuation_alarm, assembly_point, route_practice, fire_suppression_demo, first_aid_drill, drill_debrief]
+  workshops_and_labs: [worktable_setup, group_rotation, sample_and_experiment, peer_review, result_discussion, lab_closeout]
+  virtual_learning: [screen_share, multi_window_session, camera_presentation, chat_interaction, poll_and_quiz, remote_session_end]
+  motion_simple: [teacher_board_instruction, single_student_exercise, solo_skill_practice, static_demonstration]
+  motion_complex: [group_lab_activity, multi_station_rotation, drill_reset_cycle, class_wide_participation]
+healthcare_and_medicine:
+  emergency_and_triage: [hcm_er_arrival_assessment, hcm_er_vitals_capture, hcm_er_triage_priority, hcm_er_bed_assignment, hcm_er_rapid_intervention, hcm_er_transfer_handoff, hcm_er_family_update]
+  surgical_suite: [hcm_surg_preop_prep, hcm_surg_scrub_protocol, hcm_surg_incision_and_procedure, hcm_surg_instrument_pass, hcm_surg_anesthesia_monitor, hcm_surg_closure, hcm_surg_postop_transfer]
+  diagnostic_imaging: [hcm_img_scan_prep, hcm_img_mri_positioning, hcm_img_ct_scan, hcm_img_ultrasound, hcm_img_radiology_review, hcm_img_result_handoff]
+  inpatient_ward: [hcm_ward_rounds, hcm_ward_medication_administration, hcm_ward_patient_monitoring, hcm_ward_nursing_task, hcm_ward_family_consult, hcm_ward_shift_handoff]
+  outpatient_and_clinic: [hcm_clinic_consult, hcm_clinic_physical_exam, hcm_clinic_diagnostic_test, hcm_clinic_prescription, hcm_clinic_patient_education, hcm_clinic_followup_scheduling]
+  pharmacy_and_medication: [hcm_pharm_prescription_verify, hcm_pharm_dispensing, hcm_pharm_barcode_check, hcm_pharm_inventory, hcm_pharm_counseling, hcm_pharm_cold_chain]
+  motion_simple: [single_patient_consult, stationary_clinical_procedure, routine_monitoring, single_diagnostic_step]
+  motion_complex: [surgical_team_sequence, time_critical_emergency_response, patient_transfer_chain, multi_department_care_coordination]
+law_enforcement_and_crime:
+  patrol_and_tracking: [patrol_car, bodycam_follow, checkpoint, foot_patrol, incident_response, shift_transition]
+  chase_and_arrest: [vehicle_pursuit, foot_chase, intercept_and_corner, unit_tactics, arrest_protocol, crowd_control]
+  forensics: [crime_scene_processing, fingerprint_and_trace, evidence_collection, camera_documentation, chain_of_custody, lab_analysis]
+  surveillance_and_stakeout: [static_observation, vehicle_tail, covert_surveillance, camera_switch, signal_intercept, safe_exfil]
+  cyber_crime_ops: [terminal_and_log_review, live_investigation, digital_evidence_capture, trace_route, lawful_intercept, evidence_preservation]
+  corrections: [booking_intake, cell_and_facility, supervision_check, inmate_program, compliance_review, release_processing]
+  motion_simple: [single_officer_action, evidence_collection_step, static_observation_post, single_procedure_step]
+  motion_complex: [multi_unit_pursuit, scene_wide_containment, investigation_pipeline_chain, coordinated_tactical_operation]
+legal_and_courtroom:
+  courtroom_hearings: [lcp_court_docket_call, lcp_court_opening_statement, lcp_court_objection, lcp_court_ruling, lcp_court_recess, lcp_court_closing_argument, lcp_court_judge_instruction, lcp_court_adjourn]
+  witness_and_testimony: [lcp_oath_administration, lcp_direct_examination, lcp_cross_examination, lcp_evidence_reference, lcp_credibility_challenge, lcp_witness_release]
+  evidence_management: [lcp_evidence_intake, lcp_evidence_seal_check, lcp_evidence_court_display, lcp_chain_of_custody, lcp_lab_request, lcp_evidence_archive]
+  legal_office: [lcp_case_intake, lcp_brief_drafting, lcp_precedent_research, lcp_motion_filing, lcp_client_update, lcp_trial_prep]
+  mediation_and_arbitration: [lcp_opening_terms, lcp_private_caucus, lcp_offer_exchange, lcp_settlement_draft, lcp_signature_round, lcp_award_notice]
+  corrections_workflow: [lcp_intake_booking, lcp_supervision_checkin, lcp_program_attendance, lcp_compliance_report, lcp_violation_review, lcp_release_planning]
+  motion_simple: [single_speaker_phase, document_review, desk_preparation, single_procedural_step]
+  motion_complex: [cross_examination_exchange, multi_party_hearing_flow, evidence_chain_handling, full_trial_session_sequence]
+military_and_defense:
+  tactical_drills: [platoon_formation, march_and_drill, weapon_handling, signal_chain, cover_advancement, unit_coordination, drill_cycle]
+  vehicle_convoy: [vehicle_formation, route_clearance, supply_caravan, air_recon_support, refuelling, checkpoint_run]
+  air_defense: [radar_alignment, threat_tracking, interceptor_launch, scramble_sequence, command_handoff, target_vector]
+  drone_recon: [drone_launch_and_recovery, live_feed_monitoring, thermal_overlay, patrol_grid, manual_retarget, mission_terminate]
+  military_medical: [field_triage, combat_medicine, extraction_hoist, evacuation_stack, recovery_zone, medical_handoff]
+  operations_room: [digital_map_planning, threat_assessment, command_orders, multi_screen_monitoring, deployment_plot, decision_point]
+  motion_simple: [single_drill_maneuver, equipment_check, single_vehicle_movement, console_monitoring]
+  motion_complex: [convoy_coordination, air_defense_engagement_sequence, operations_room_decision_chain, multi_unit_tactical_operation]
+disaster_and_emergency:
+  wildfire: [fireline_operations, water_bombing, smoke_and_visibility, evacuation_lines, hotspot_suppression, thermal_camera_monitoring, post_fire_assessment]
+  flood_and_water: [flood_rescue_boat, roof_extraction, sandbag_barrier, levee_operations, pump_mobilization, flood_damage_assessment]
+  earthquake_and_structural: [search_grid, collapsed_structure_rescue, victim_extraction, aftershock_monitoring, structural_assessment, route_reopening]
+  severe_weather: [tornado_watch_and_shelter, heatwave_response, ice_storm_road_ops, storm_chasing, weather_warning_broadcast, post_storm_survey, climate_monitoring_station]
+  search_and_rescue: [avalanche_beacon_search, mountain_rescue, maritime_sar, helicopter_extraction, k9_search, casualty_stabilization]
+  post_disaster_recovery: [medical_triage_camp, temporary_shelter, resource_distribution, debris_cleanup, infrastructure_repair, community_support_operations]
+  motion_simple: [single_responder_action, equipment_deployment_step, monitoring_post, single_rescue_task]
+  motion_complex: [multi_agency_coordination, mass_evacuation_flow, cascading_incident_response, aerial_and_ground_coordination]
+space_and_rocketry:
+  launch_sequence: [pad_assembly, fueling, countdown, thrust_ramp, liftoff_arc, stage_separation, payload_deployment]
+  spacewalk_and_orbital: [airlock_open, tether_check, microgravity_work, repair_sequence, dock_maneuver, orbital_reentry_prep, recovery_crew]
+  observatory_and_telescope: [telescope_tracking, long_exposure_capture, mirror_calibration, aurora_monitoring, spectra_analysis, night_sky_observation]
+  satellite_and_ground_ops: [satellite_tracking_antenna, ground_control_station, orbital_trajectory_correction, signal_anomaly_handling, collision_avoidance_burn, constellation_management]
+  planetary_rovers: [rover_traverse, rock_sampling, telemetry_path, drone_assist, sample_deploy, terrain_mapping]
+  mission_control: [trajectory_briefing, team_callout, telemetry_panel, mission_status_update, go_no_go_decision, handoff_and_shift_change, payload_integration_ops]
+  motion_simple: [console_monitoring, single_instrument_adjustment, single_spacecraft_maneuver, data_review_session]
+  motion_complex: [launch_countdown_chain, multi_stage_mission_event, spacewalk_task_series, ground_to_orbit_coordination]
+maritime_and_ports:
+  harbor_traffic: [dock_approach, tug_assist, pilot_boat, channel_navigation, berth_alignment, queue_management]
+  cargo_handling: [crane_hoist, container_stacking, forklift_operations, manifest_and_documentation, cargo_sealing, safety_zone_management]
+  maritime_search_rescue: [lifeboat_dispatch, radar_sweep, flare_response, helicopter_rescue_drop, victim_recovery, sonar_scan]
+  underwater_maintenance: [submerged_survey, hull_cleaning, pipeline_inspection, robotic_submersible, pressure_protocol, underwater_tool_work]
+  fishing_fleet: [net_casting, trawl_operations, catch_sorting, dock_landing, boat_maintenance, fishing_crew_coordination]
+  port_logistics: [customs_processing, schedule_coordination, cargo_routing, yard_management, fleet_safety_check, night_shift_operations]
+  motion_simple: [single_vessel_maneuver, dock_approach_sequence, single_cargo_operation, static_harbor_shot]
+  motion_complex: [port_traffic_coordination, multi_vessel_rescue_operation, cargo_transfer_chain, harbor_to_open_sea_navigation]
+political_and_ceremonial:
+  rallies: [speech_and_podium, crowd_wave, flag_and_banner, chant_buildup, security_ring, speaker_transition]
+  debates_and_speeches: [podium_address, audience_response, panel_exchange, media_coverage, timing_and_rebuttal, closing_statement]
+  diplomatic_meetings: [greeting_protocol, document_signing, coordinated_walkthrough, security_layer, closed_session, photo_opportunity]
+  parades_and_processions: [formation_float, crowd_watching, march_formation, band_cadence, route_checkpoint, ceremonial_finale]
+  elections: [voter_queue, registration, ballot_casting, result_announcement, crowd_reaction, election_security]
+  national_ceremonies: [flag_ceremony, military_honor_guard, medal_and_award, protocol_march, anthem_performance, state_official_reception]
+  motion_simple: [single_speaker_address, document_ceremony_moment, individual_march_step, static_official_shot]
+  motion_complex: [crowd_rally_dynamics, parade_procession_flow, multi_official_protocol_sequence, election_night_reaction_wave]
+heritage_and_historical:
+  battle_reenactment: [formation_drill, armor_and_costume, shield_line, charge_sequence, smoke_effect, ceremonial_victory]
+  ancient_market_life: [stall_exchange, craft_demonstration, merchant_interaction, period_costume_flow, barter_and_trade, lantern_atmosphere]
+  preservation_and_restoration: [artifact_scanning, restoration_brushwork, documentation_photography, museum_display_setup, climate_controlled_storage, guided_conservation_work]
+  historic_craftwork: [fabric_cutting, metalwork, woodjoining, printing_press, finishing_touch, master_demonstration]
+  historical_processions: [costume_entry, standard_bearing, drum_cue, horse_entry, crowd_formation, night_torch_procession]
+  storytelling_venues: [performance_circle, fireplace_story, audience_engagement, gesture_and_object_reveal, music_layer, final_bow]
+  motion_simple: [single_reenactor_action, artifact_handling, static_period_setting, single_craftwork_step]
+  motion_complex: [battle_reenactment_sequence, historical_procession_flow, multi_era_scene_staging, crowd_reenactment_dynamics]
+religion_and_spirituality:
+  temple_rituals: [candle_lighting, incense_offering, group_bow, chant_cycle, artifact_ceremony, devotional_pause, closing_bell]
+  religious_festivals: [processional_lanes, lantern_float, musical_prayer, food_offering, firework_celebration, night_crowd_mobility]
+  pilgrimage: [long_walk_journey, group_stops, devotional_chant, river_ritual, weather_and_path, arrival_gathering]
+  meditation_sessions: [posture_and_sync, breath_cycle, ambient_atmosphere, guided_focus, stillness_and_silence, flow_exit]
+  sacred_architecture: [stair_walk, dome_and_ceiling_pan, symbol_focus, guide_gestures, wall_pattern_detail, crowd_reverence]
+  interfaith_dialogue: [speaker_circle, symbol_exchange, community_gathering, cultural_gesture, peace_walk, resolution_statement]
+  motion_simple: [individual_ritual_gesture, stillness_and_devotion, single_ceremony_step, meditation_posture_hold]
+  motion_complex: [pilgrimage_procession_flow, festival_crowd_ritual, ceremonial_sequence_build, multi_community_gathering]
+maker_and_hardware:
+  electronics_build: [soldering, circuit_testing, signal_verification, component_swap, wire_routing, oscilloscope_reading, case_assembly]
+  3d_printing_lab: [print_start, layer_building, support_removal, quality_check, material_swap, post_processing]
+  robot_builds: [chassis_assembly, motor_tuning, sensor_alignment, firmware_flash, field_test, bug_and_fix_cycle]
+  iot_projects: [board_bringup, app_pairing, gateway_sync, failure_recovery, data_dashboard_link, latency_tuning]
+  tool_modification: [disassembly, surface_work, component_refit, test_rig, calibration, final_assembly]
+  maker_fair_demo: [stall_setup, crowd_demonstration, rapid_reset, prototype_explanation, audience_interaction, feedback_and_packdown]
+  motion_simple: [single_component_work, workbench_focus, single_test_run, static_build_inspection]
+  motion_complex: [integrated_system_build, fair_demo_crowd_flow, multi_tool_workflow, debug_and_iterate_cycle]
+wellness_and_rehabilitation:
+  therapy_and_counseling: [intake_dialogue, trust_building, emotion_mapping, supportive_gesture, session_notes, homework_planning, session_closing]
+  group_support: [circle_dialogue, support_round, group_breathing, activity_cycle, peer_support, closure_ritual]
+  physical_rehabilitation: [gait_retraining, range_of_motion_protocol, balance_drill, resistance_band_therapy, session_measurement, home_program_instruction]
+  mindful_movement: [yoga_practice, tai_chi, mindful_walking, breath_and_posture, guided_stretching, cooldown_and_reflection]
+  wellness_retreat: [retreat_checkin, sunrise_movement_session, group_meditation, nature_walk, spa_and_body_treatment, reflective_workshop]
+  mental_health_programs: [psychiatric_consult, medication_management, behavioral_program, crisis_support, family_involvement, discharge_planning]
+  motion_simple: [one_on_one_session, stillness_and_breath_work, individual_exercise_instruction, quiet_reflection_moment]
+  motion_complex: [group_therapy_circle_dynamics, rehabilitation_program_sequence, wellness_retreat_day_flow, multi_modal_care_coordination]
+finance_and_retail:
+  bank_branch_ops: [frs_queue_and_teller, frs_identity_verification, frs_cash_and_transaction, frs_loan_intake, frs_vault_and_security, frs_branch_closeout]
+  insurance_claims: [frs_claim_intake, frs_damage_review, frs_adjuster_visit, frs_fraud_check, frs_settlement_offer, frs_case_archive]
+  trading_desk: [frs_order_entry, frs_book_depth_review, frs_volatility_response, frs_risk_limit_check, frs_hedge_rebalance, frs_end_of_day_mark]
+  point_of_sale: [frs_basket_scan, frs_payment_tap, frs_receipt_issue, frs_return_process, frs_queue_management, frs_register_close]
+  retail_merchandising: [frs_shelf_fill, frs_planogram_setup, frs_price_update, frs_backroom_pull, frs_cycle_count, frs_promo_display]
+  customer_support: [frs_call_queue, frs_ticket_triage, frs_identity_check, frs_escalation_path, frs_resolution_note, frs_quality_audit]
+  motion_simple: [counter_service_interaction, single_terminal_operation, one_to_one_customer_flow, document_review_step]
+  motion_complex: [multi_queue_coordination, high_volume_transaction_chain, real_time_risk_response, store_crowd_flow]
+newsroom_and_documentary:
+  field_reporting: [ndp_live_standup, ndp_mic_check, ndp_broll_capture, ndp_source_interview, ndp_sat_truck_link, ndp_deadline_push, ndp_wrap_tag]
+  anchor_desk: [ndp_teleprompter_read, ndp_breaking_update, ndp_graphic_toss, ndp_guest_intro, ndp_panel_moderation, ndp_signoff]
+  control_room: [ndp_rundown_follow, ndp_camera_take, ndp_audio_mix, ndp_lowerthird_insert, ndp_timing_countdown, ndp_transmission_lock]
+  documentary_interview: [ndp_subject_brief, ndp_lighting_setup, ndp_question_sequence, ndp_emotional_pause, ndp_cutaway_prompt, ndp_scene_wrap]
+  archival_and_factcheck: [ndp_source_trace, ndp_archive_pull, ndp_date_verify, ndp_visual_authenticate, ndp_editorial_note, ndp_publish_clearance]
+  investigative_reporting: [ndp_tip_intake, ndp_data_review, ndp_record_request, ndp_pattern_mapping, ndp_legal_editorial_check, ndp_story_package]
+  motion_simple: [single_anchor_delivery, static_interview_setup, editorial_review_moment, single_field_standup]
+  motion_complex: [multi_feed_live_switching, rapid_field_to_studio_handoff, investigation_pipeline_chain, breaking_news_coordination]
+vfx_and_motion_graphics:
+  greenscreen_compositing: [vmg_keylight_pull, vmg_spill_suppress, vmg_roto_mask, vmg_background_replace, vmg_edge_refinement, vmg_multilayer_merge, vmg_final_render]
+  cgi_layout_animation: [vmg_blocking_pass, vmg_rig_control, vmg_camera_path, vmg_collision_simulation, vmg_lighting_bake, vmg_animation_spline, vmg_cache_publish]
+  motion_graphics_design: [vmg_shape_tween, vmg_type_reveal, vmg_icon_transition, vmg_audio_sync, vmg_infographic_build, vmg_timing_curve, vmg_export_preset]
+  color_grading: [vmg_primary_color_balance, vmg_skin_tone_isolation, vmg_power_window_track, vmg_lut_comparison, vmg_shot_match, vmg_hdr_trim, vmg_master_deliver]
+  virtual_production: [vmg_led_wall_sync, vmg_tracking_calibration, vmg_parallax_alignment, vmg_camera_frustum, vmg_live_comp_preview, vmg_stage_wrap]
+  simulation_dynamics: [vmg_smoke_solver, vmg_fluid_emit, vmg_debris_burst, vmg_fire_simulation, vmg_cloth_simulation, vmg_particle_trail, vmg_shot_integration]
+  motion_simple: [single_layer_adjustment, shot_level_iteration, editor_timeline_refine, single_effect_preview]
+  motion_complex: [multi_pass_compositing, simulation_cache_chain, virtual_stage_live_sync, full_sequence_grade_and_deliver]
+fictional_worlds:
+  science_fiction: [starship_and_space_opera, cyberpunk_streets, mecha_combat, time_travel_visual, hard_sci_fi_lab, biopunk_organism, dystopian_city, ai_consciousness_visual]
+  wuxia_and_martial_arts_fantasy: [swordplay_and_blade_exchange, wire_jump, inner_power_release, duel_drama, cliffside_chase, xianxia_cultivation, clan_confrontation]
+  japanese_genre: [anime_motion_style, tokyo_city_pulse, samurai_drama, tokusatsu_action, traditional_ceremony_aesthetic, neo_urban_japanese, kaiju_scale]
+  western_fantasy: [sword_and_sorcery, magical_spell_casting, dragon_and_creature, epic_battle_field, enchanted_forest, medieval_kingdom, mythological_setting]
+  horror_and_thriller: [supernatural_horror, jump_scare_setup, haunted_environment, psychological_distortion, creature_reveal, dark_atmospheric_tension, survival_horror]
+  historical_epic: [ancient_battle_staging, period_court_drama, epic_ship_sequence, roman_colosseum_staging, war_epic_scene, mythological_gods, ancient_ritual_staging]
+  motion_simple: [single_character_iconic_pose, static_atmospheric_establishing_shot, single_visual_effect_element, solo_genre_action]
+</taxonomy_reference>
+
+<instructions>
+Perform the following 3 tasks based on the video:
+
+TASK 1: TEMPORAL & STRUCTURAL FLAGS (CRITICAL)
+- scene_transition: true IF there is a visible edit point (cut/dissolve). Verify against input metadata.
+
+Set each bad quality flag independently, then set overall_quality_flag to true if ANY of the following is true:
+- is_static: true IF the video has little to no movement, resembling a still image.
+- is_blurry_or_noisy: true IF visual quality is heavily degraded by blur, noise, or grain. For non-human subjects, the criteria for this flag can be slightly relaxed.
+- no_meaningful_content: true IF the video lacks informative or purposeful content.
+- excessive_hard_to_read_text: true IF a large portion of the frame is occupied by text that is difficult to read.
+- no_live_action: true IF the video is predominantly animation, CGI, or digital/virtual models with no live-action footage.
+
+
+overall_quality_flag = is_static OR is_blurry_or_noisy OR no_meaningful_content OR excessive_hard_to_read_text OR no_live_action
+
+TASK 2: CAPTIONING & SUBJECTS (Ignore scene transitions here)
+Task 2.1: short_caption (max 25 words): Generation prompt (scene, subject, action, setting, camera work).
+Task 2.2: long_caption (max 100 words): Temporal narrative covering 1) Subjects, 2) Motion (speed/camera), 3) Environment, 4) Lighting, 5) Style, 6) On-screen text. Introduce subjects early.
+    - You must strictly follow this exact prefix structure, separated by periods, starting each section with the specified label: Subjects: [Describe subjects here, introduced early], Motion: [Describe speed and camera movement], Environment: [Describe surroundings/setting], Lighting: [Describe lighting conditions], Style: [Describe visual style/aesthetic], On-screen text: [Describe any text present, or "None"].
+    - Keep descriptions concise (roughly 1-2 sentences per prefix) to ensure the entire string stays under 100 words.
+Task 2.3: subjects (max 10): Visually distinct, locatable entities. Exclude backgrounds. 
+
+
+TASK 3: CLASSIFICATION
+- Choose ONE primary category -> sub_category -> micro_tag strictly from `<taxonomy_reference>`.
+- Disambiguation rules: 1) Fantastical->fictional_worlds; 2) Clinical->healthcare; 3) Legal->legal_and_courtroom; 4) Gameplay->gaming; 5) VFX->vfx_and_motion_graphics; 6) Finance/retail->finance_and_retail; 7) Journalism->newsroom; 8) Rule-based fighting->sports; Street fighting->humans/combat; 9) Auto-drones->technology; Flight-drones->transportation; Military-drones->military.
+</instructions>
+
+TASK 4: SLO-MOTION DETECTION AND MOTION SCORE
+- has_slow_motion: true IF the video features a distinct, **sudden deceleration** in motion velocity that indicates an artificial reduction in playback speed. Focus heavily on detecting this abrupt drop in speed, evaluating whether the resulting shift looks unnatural or defies standard laws of physics. Pay strict attention to these specific visual anchors, prioritized by relevance:
+  1) Human & Animal Kinetics: Ordinary everyday actions (such as walking, gesturing, looking around, speaking, grooming, or casual playing) experiencing an unexpected **sudden deceleration** and transitioning into an unnaturally smooth, floating, linear, or weightless state.
+  2) Gravity & Debris: Falling items, shattering glass, tossing hair/fur, or dust particles hanging or drifting weightlessly immediately following a shift in speed.
+  3) Fluid & Gas Dynamics: Water splashes, pouring liquids, ripples, or smoke plumes abruptly losing momentum and moving like heavy gel.
+  4) Visual Artifacts: Frame-blending, ghosting trails, or edge-warping around fast-moving boundaries caused by artificial software interpolation.
+- complexity score: Analyze the motion complexity of the video and score it across four pillars, each from 0 to 10, then assign one overall complexity score.
+  Score each pillar independently, using its own 0-10 scale:
+  1. subject_density_score (How many moving parts?): 0-2 = single subject; 3-5 = 1-2 subjects; 6-8 = multiple interacting subjects; 9-10 = dense crowd or many independently moving elements.
+  2. trajectory_predictability_score (Is it a straight line or chaotic?): 0-2 = fully predictable, linear path; 3-5 = simple turns or speed changes; 6-8 = rapid, frequent directional changes; 9-10 = highly chaotic, erratic paths.
+  3. occlusion_depth_score (Do objects pass in front of each other?): 0-2 = flat, no occlusion; 3-5 = occasional overlap between 1-2 elements; 6-8 = frequent overlap across layered depth planes; 9-10 = constant, heavy occlusion across many layers.
+  4. camera_motion_score (Is the camera still, panning, or shaking?): 0-2 = static camera; 3-5 = basic panning/tilting; 6-8 = handheld or dynamic tracking; 9-10 = rapid, shaky, or erratic camera movement.
+  5. subject_moving_score (How fast are the subjects moving?): 0-2 = stationary or near-stationary subjects; 3-5 = slow, deliberate movement (walking, casual gestures); 6-8 = fast movement (running, quick actions); 9-10 = extremely fast or high-velocity movement (sprinting, collisions, high-speed motion).
+
+  Then assign overall_complexity_score (0-10): a holistic judgment informed by all five pillar scores together (not a simple average), using this scale for reference:
+  - 0–2 (Static/Minimal): Single subject, predictable, flat, static camera.
+  - 3–5 (Moderate): 1-2 subjects, simple turns/speed changes, basic camera panning.
+  - 6–8 (Complex): Multiple interacting subjects, rapid changes, layered depth, handheld camera.
+  - 9–10 (Extreme): Highly chaotic, dense crowds, rapid/shaky camera, heavy background motion.
+
+<output_format>
+Return EXACTLY ONE valid JSON object. No markdown (do not use ```json). No preamble.
+
+
+
+{
+  "overall_quality_flag": "bool",
+  "scene_transition": "bool",
+  "is_static": "bool",
+  "is_blurry_or_noisy": "bool",
+  "no_meaningful_content": "bool",
+  "excessive_hard_to_read_text": "bool",
+  "no_live_action": "bool",
+  "short_caption": "str",
+  "long_caption": "str",
+  "subjects": [
+    {
+      "label": "str",
+      "type": "person | animal | vehicle | object",
+      "description": "str",
+      "spatial_hint": "str"
+    }
+  ],
+  "category": "str",
+  "sub_category": "str",
+  "has_slow_motion": "bool",
+  "motion_complexity": {
+    "subject_density_score": "int",
+    "trajectory_predictability_score": "int",
+    "occlusion_depth_score": "int",
+    "camera_motion_score": "int",
+    "subject_moving_score": "int",
+    "overall_complexity_score": "int"
+  }
+}
+</output_format>
